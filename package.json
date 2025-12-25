@@ -1,0 +1,220 @@
+{
+  "name": "neo-code",
+  "displayName": "NEO CODE",
+  "description": "An AI-powered coding agent integration for VS Code.",
+  "version": "0.0.1",
+  "publisher": "midhun",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "neo-code-sidebar",
+          "title": "NEO CODE",
+          "icon": "media/neo-code.svg"
+        }
+      ]
+    },
+    "views": {
+      "neo-code-sidebar": [
+        {
+          "type": "webview",
+          "id": "neo.sidebar.view",
+          "name": "NEO CODE"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "NEO CODE",
+      "properties": {
+        "neoCode.provider": {
+          "type": "string",
+          "enum": [
+            "openrouter",
+            "openai",
+            "anthropic"
+          ],
+          "default": "openrouter",
+          "description": "Select the AI provider."
+        },
+        "neoCode.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Enter your API Key (stored locally). scope: machine-local."
+        },
+        "neoCode.model": {
+          "type": "string",
+          "default": "anthropic/claude-3.5-sonnet",
+          "description": "The specific model ID to use (e.g. anthropic/claude-3-opus)."
+        },
+        "neoCode.autoApprove": {
+          "type": "object",
+          "default": {
+            "read": true,
+            "write": false,
+            "list": true,
+            "search": true,
+            "browser": false,
+            "mcp": false,
+            "execute": false
+          },
+          "description": "Configure which tools can run without confirmation.",
+          "properties": {
+            "read": {
+              "type": "boolean",
+              "default": true,
+              "description": "Auto-approve file reads"
+            },
+            "write": {
+              "type": "boolean",
+              "default": false,
+              "description": "Auto-approve file writes"
+            },
+            "list": {
+              "type": "boolean",
+              "default": true,
+              "description": "Auto-approve directory listing"
+            },
+            "search": {
+              "type": "boolean",
+              "default": true,
+              "description": "Auto-approve code search"
+            },
+            "browser": {
+              "type": "boolean",
+              "default": false,
+              "description": "Auto-approve browser actions"
+            },
+            "mcp": {
+              "type": "boolean",
+              "default": false,
+              "description": "Auto-approve MCP tool use"
+            },
+            "execute": {
+              "type": "boolean",
+              "default": false,
+              "description": "Auto-approve command execution"
+            }
+          }
+        },
+        "neoCode.providerOptions": {
+          "type": "object",
+          "default": {
+            "baseUrl": "",
+            "compressPrompts": false
+          },
+          "description": "Advanced provider options",
+          "properties": {
+            "baseUrl": {
+              "type": "string",
+              "default": "",
+              "description": "Custom Base URL for compatible providers"
+            },
+            "compressPrompts": {
+              "type": "boolean",
+              "default": false,
+              "description": "Enable prompt compression"
+            }
+          }
+        },
+        "neoCode.agent.mode": {
+          "type": "string",
+          "enum": [
+            "code",
+            "fast",
+            "safe"
+          ],
+          "default": "code",
+          "description": "Default agent operation mode."
+        },
+        "neoCode.agent.verbosity": {
+          "type": "string",
+          "enum": [
+            "minimal",
+            "normal",
+            "detailed"
+          ],
+          "default": "normal",
+          "description": "Level of detail in agent logs."
+        },
+        "neoCode.execution.checkpoints": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic checkpoints."
+        },
+        "neoCode.execution.stepByStep": {
+          "type": "boolean",
+          "default": false,
+          "description": "Require approval for every step."
+        },
+        "neoCode.execution.maxSteps": {
+          "type": "integer",
+          "default": 10,
+          "description": "Maximum tool loops per task."
+        },
+        "neoCode.history.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable session history tracking."
+        },
+        "neoCode.history.autoSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-save sessions."
+        },
+        "neoCode.visibility.showApiLogs": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show API request details in chat."
+        },
+        "neoCode.visibility.showToolLogs": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show tool execution cards."
+        },
+        "neoCode.safety.restrictWrites": {
+          "type": "boolean",
+          "default": true,
+          "description": "Restrict file writes to workspace."
+        },
+        "neoCode.safety.requireDiff": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show diff preview before writing."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "20.x",
+    "@types/uuid": "^10.0.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "@vscode/test-electron": "^2.3.8",
+    "eslint": "^8.56.0",
+    "glob": "^8.1.0",
+    "mocha": "^10.2.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "uuid": "^13.0.0"
+  }
+}
